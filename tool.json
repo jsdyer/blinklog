@@ -1,7 +1,7 @@
 {
   "id": "blinklog",
   "title": "Blink Log",
-  "description": "Measure flashing lights in a video, compare up to three signals and save a timeline.",
+  "description": "Time blinking lights in a video or find a repeating hum in an audio clip. Inspect individual bursts and save a timeline.",
   "category": "field-kit",
   "tags": [
     "modem",
@@ -14,7 +14,14 @@
     "flash",
     "lightkeeper",
     "diagnostic",
-    "CSV"
+    "CSV",
+    "Hum Hunt",
+    "sound",
+    "repeating noise",
+    "audio",
+    "beep",
+    "frequency",
+    "microphone"
   ],
   "icon": "activity",
   "url": "/blinklog/",
@@ -23,6 +30,6 @@
   "access": "browser",
   "data_info": {
     "mode": "local",
-    "detail": "Sample video brightness on your device. Compare the timing with Canadian Coast Guard records from Lightkeeper."
+    "detail": "Measure video brightness or sound on your device. Compare light timings with Canadian Coast Guard records from Lightkeeper."
   }
 }

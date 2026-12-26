@@ -522,3 +522,21 @@ footer {
     margin: 0 0 0 7px;
   }
 }
+.hum-card a {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 14px 20px;
+  margin: 0 0 18px;
+  border-radius: 10px;
+  background: #201c3c;
+  color: #fff;
+  text-decoration: none;
+}
+.hum-card svg { flex: none }
+.hum-card strong { margin-left: auto; color: #7cebd9; white-space: nowrap }
+.hum-card a:hover strong { text-decoration: underline }
+@media (max-width: 780px) {
+  .hum-card a { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; padding: 12px; font-size: 14px }
+  .hum-card strong { grid-column: 2; margin: 0 }
+}

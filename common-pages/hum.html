@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Time a repeating hum, beep or knock · Hum Hunt · CoolCode</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<link rel="icon" href="{{ASSET_PREFIX}}hunt/ears.svg">
+<link rel="stylesheet" href="{{ASSET_PREFIX}}hunt/hum.css">
+<script type="module" src="{{ASSET_PREFIX}}hunt/hum.mjs"></script>
+{{VISIT_COUNTER}}
+</head>
+<body data-tool-id="{{TOOL_ID}}">
+<header class="row">
+<a class="brand" href="https://coolcode.ca/"><span>&gt;_</span> CoolCode.ca</a>
+<nav><a href="../">Blink Log</a><a href="#how">Method</a><a href="{{SOURCE_URL}}/tree/main/web/hunt">Source</a></nav>
+</header>
+<main>
+<div class="intro">
+<div><span class="mono">Blink Log &nbsp; / &nbsp; Sound</span><h1>{{TITLE}}</h1></div>
+<div><p>{{DESCRIPTION}}</p>{{COMMITMENTS}}</div>
+</div>
+<noscript>Enable JavaScript for the sound meter. The sample is a one-second hum at 120 Hz that repeats every 54 seconds.</noscript>
+<div class="row sources">
+<div id="examples" class="row" role="group" aria-label="Synthetic samples"></div>
+<input id="file" type="file" accept="audio/*,.csv,.wav,.m4a,.mp3,.ogg,.webm" hidden>
+<button class="hot" id="open">Open audio or log…</button>
+</div>
+<p id="status" role="status"></p>
+<section class="meter" aria-label="Recording analysis">
+<div class="results">
+<div class="drawing">
+<svg viewBox="0 0 340 190" role="img" aria-label="Illustration of a bedroom with a humming ceiling vent" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="night" x2="0" y2="1"><stop stop-color="#171733"/><stop offset="1" stop-color="#42487d"/></linearGradient>
+<linearGradient id="wall" x2="0.7" y2="1"><stop stop-color="#484179"/><stop offset="1" stop-color="#282544"/></linearGradient>
+<pattern id="vent" width="7" height="1" patternUnits="userSpaceOnUse"><rect width="3" height="1" fill="#e1dbef"/></pattern>
+</defs>
+<path fill="url(#wall)" d="M0 0H340V190H0Z"/>
+<path fill="#57528b" d="M0 0H340L298 26H-10Z"/>
+<path fill="#7263aa" d="M298 26L340 0V190H298Z"/>
+<rect x="34" y="38" width="88" height="95" rx="1" fill="url(#night)" stroke="#111832" stroke-width="6"/>
+<path fill="#ffcb7c" d="M95 44a14 14 0 1 0 15 19a15 15 0 0 1-15-19"/>
+<path stroke="#fef3b3" stroke-width="2" d="M64 49v2M55 69v2M47 58v2M101 77v2M86 63v2"/>
+<path fill="#151b39" d="M39 131V97H54V85H67V105H89V91H103V97H122V133Z"/>
+<path stroke="#fdc277" stroke-width="4" d="M62 91v4M56 106v4M45 108v4M98 96v4M111 103v4"/>
+<path stroke="#111832" stroke-width="4" d="M78 37V133M34 83H122"/>
+<path stroke="#998abb" stroke-width="5" d="M22 135H132"/>
+<path fill="#131329" d="M0 190V156L52 137H151Q160 113 169 113H288Q294 113 294 126V190Z"/>
+<path fill="#ede3f2" d="M158 151L175 125Q179 119 198 122L256 126Q270 127 268 148Z"/>
+<path fill="#b2a4d6" d="M192 152L252 126L268 131V152Z"/>
+<path fill="#139a9e" d="M-8 185L69 141L198 143Q217 144 223 155H340V192H0Z"/>
+<path fill="#65d6ce" d="M-7 190L58 147H197L154 180H0Z"/>
+<path stroke="#2eada9" stroke-width="2" d="M39 158H181M19 171H166M80 147L42 182M131 147L96 182M181 147L141 182"/>
+<path fill="#31768a" d="M156 178L181 155H335V190H160Z"/>
+<path fill="#232036" d="M210 178L224 163H340V190H210Z"/>
+<path stroke="#131328" stroke-width="5" d="M276 99V164"/>
+<path fill="#f9b36d" d="M263 104H289L301 128H251Z"/>
+<path d="M163 7H244L232 18H155Z" fill="url(#vent)" stroke="#e1dbef" stroke-width="3"/>
+<g id="waves" fill="none" stroke="#ffcf78" stroke-width="4" stroke-linecap="round">
+<path d="M191 37q9 9 18 0"/><path d="M182 48q19 19 37 0"/><path d="M172 60q29 30 57 0"/>
+</g>
+</svg>
+</div>
+<div class="summary">
+<p id="source" class="mono"></p>
+<div aria-live="polite"><h2 id="period">Reading sound…</h2><p id="quality"></p></div>
+</div>
+<div class="tick">
+<span class="mono">Next start</span>
+<strong id="next">—</strong><small>From the start of this recording</small>
+</div>
+</div>
+<div class="scope">
+<div class="row"><h3>Sound over time</h3><span id="count"></span></div>
+<div class="legend"><span>Band level · dBFS</span><span>Detection line</span><span>Selected burst</span></div>
+<canvas id="chart" tabindex="0" role="img" aria-describedby="keys" aria-label="Measured sound levels and detected bursts"></canvas>
+<p class="hint" id="keys">Tap the trace or use the arrow keys to select a burst. See every reading in the list below.</p>
+<div class="row transport">
+<div class="row"><button id="prev" aria-label="Previous burst">←</button><button id="play">Listen</button><button id="nextEvent" aria-label="Next burst">→</button></div>
+<output id="selection"></output>
+</div>
+</div>
+</section>
+<form class="controls" id="controls">
+<label>Listen for<select id="band"></select></label>
+<label>Rise above background <output id="gain"></output><input type="range" id="rise" min="3" max="36"></label>
+<label>Minimum burst<select id="minimum"><option value="0.1">0.1 s</option><option value="0.2">0.2 s</option><option value="0.5">0.5 s</option><option value="1">1 second</option><option value="2">2 seconds</option><option value="5">5 seconds</option></select></label>
+<button type="button" id="reset">Reset filters</button>
+</form>
+<p class="hint" id="help"></p>
+<section class="review">
+<div class="row"><h2>Check the bursts</h2><div class="row"><button id="csv">Save events ↓</button><button id="levels">Save level log ↓</button></div></div>
+<p id="detail"></p>
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">Use</th><th scope="col">Start</th><th scope="col">Length</th><th scope="col">Peak</th><th scope="col">Gap</th></tr></thead><tbody id="bursts"></tbody></table></div>
+<div class="row" id="pages"><button id="back">Earlier</button><span id="range"></span><button id="forward">Later</button></div>
+</section>
+<section class="compare">
+<div><div class="mono">The next room</div><h2>Is it the same rhythm?</h2>
+<p>Keep one result, then open another clip. Compare the interval in each room. Automatic phone gain makes loudness unreliable across recordings.</p></div>
+<div><div class="row"><button id="pin">Keep this timing</button><button id="unpin" hidden>Forget it</button></div>
+<p id="compared" role="status">Only the timing, burst count and band stay in this tab.</p></div>
+</section>
+<section class="notes" id="how">
+<h2>Leave a recorder where you hear it</h2>
+<p>Record a quiet stretch with at least three repeats. Keep the device still and use an audio file your browser can play. Choose <b>Low hum</b> for a motor-like sound or <b>High chirps</b> for short beeps. Lower the rise if you miss events. Untick a door slam to see how the spacing changes.</p>
+<p>For longer sessions, the <a href="{{SOURCE_URL}}/tree/main/recorder#hum-hunt">Python recorder</a> can save a small level log without recording voices to disk. Open its CSV here. To test the format now, save the example level log and reopen it.</p>
+<details><summary>What the numbers mean</summary>
+<p>Each tenth of a second becomes one spectrum. We use the first channel, sampled at 10,240 Hz, a Hann window and a 1,024-point Fourier transform. Peak is the strongest 10 Hz bin in the loudest frame of a burst. A log file contains just one selected frequency band.</p>
+<p>The trace shows energy in the selected band, relative to digital full scale. A burst starts when a reading clears the recording’s 30th percentile by your chosen rise, with a lower threshold limit of −90 dBFS. We join gaps of one frame and discard shorter bursts than the minimum. Only complete frames count.</p>
+<p>Gap measures start to start. We use the median gap if at least two gaps agree within 8% of it or 0.2 seconds, whichever is larger. Every included gap must fit. Four matching gaps earn a steady rating. If the next expected burst falls inside the recording with room to spare and never appears, we withhold the prediction.</p>
+<p>This estimates a rhythm. It cannot identify a source or measure calibrated room loudness. A continuous tone can disappear into the background. Very short pulses, clipping, noise suppression and edits can mislead the detector. A phone may filter out deep bass.</p>
+</details>
+<details><summary>Examples, privacy and exports</summary>
+<p>The examples use generated tones and background noise. Listen plays a brief excerpt of the original sound, including nearby background. Start at low volume. No sound plays automatically.</p>
+<p>Your recordings, filenames and results stay on this device. This page never requests microphone access. Switching clips replaces the previous clip. Reloading clears the session. Event CSVs include all detected bursts and your inclusion choices. Level logs contain times, levels and peak frequencies without audio. Treat exported patterns as private.</p>
+</details>
+</section>
+</main>
+<footer class="row"><span>By Jeffrey Dyer · <a href="../">Read lights instead</a></span>{{ISSUE_LINK}}</footer>
+</body></html>

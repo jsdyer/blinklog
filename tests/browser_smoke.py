@@ -2,6 +2,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import os,threading
 from playwright.sync_api import sync_playwright
+from hunt_browser import check_hunt
 root=Path(__file__).resolve().parents[1]
 os.chdir(root)
 out=root/'browser-checks'
@@ -23,6 +24,7 @@ with sync_playwright() as p:
   assert '0 timing' in page.inner_text('#matchStatus')
   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
   page.screenshot(path=str(out/f'{w}.png'),full_page=True)
+  check_hunt(page,out,w)
  b.close()
  assert not errors,errors
 server.shutdown()

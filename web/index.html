@@ -1,9 +1,10 @@
-<!doctype html><html lang="en-CA" data-theme="harbour"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{{DESCRIPTION}}"><title>Measure LED blinking and light patterns in video · CoolCode</title>
+<!doctype html><html lang="en-CA" data-theme="harbour"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{{DESCRIPTION}}"><title>Measure LED blinks and recurring hums · CoolCode</title>
 <link rel="stylesheet" href="./style.css"><link rel="icon" href="./light.svg"><script type="module" src="./app.mjs"></script>{{VISIT_COUNTER}}</head>
-<body data-tool-id="{{TOOL_ID}}"><div class="wrap"><header class="row"><a class="logo" href="https://coolcode.ca/"><em>&gt;_</em> CoolCode.ca</a><nav><a href="#guide">How to film</a><a href="{{SOURCE_URL}}">Source ↗</a></nav></header>
+<body data-tool-id="{{TOOL_ID}}"><div class="wrap"><header class="row"><a class="logo" href="https://coolcode.ca/"><em>&gt;_</em> CoolCode.ca</a><nav><a href="./hum/">Hum Hunt</a><a href="#guide">How to film</a><a href="{{SOURCE_URL}}">Source ↗</a></nav></header>
 <main><div class="intro"><div><div class="mono k">Video &nbsp;/&nbsp; Light meter</div><h1>{{TITLE}}</h1></div>
 <div><p>{{DESCRIPTION}}</p>{{COMMITMENTS}}</div></div>
 <noscript>Enable JavaScript to measure a local video. Select a bright spot in a steady shot and compare the timing with the official list below.</noscript>
+<aside class="hum-card"><a href="./hum/"><svg viewBox="0 0 40 32" width="40" height="32" aria-hidden="true"><path d="M4 13V19M12 7V25M20 2V30M28 8V24M36 13V19" stroke="#ffcb7d" stroke-width="4" stroke-linecap="round"/></svg><span><b>Hear that hum again?</b> Time a repeating sound and listen for the next burst.</span><strong>Open Hum Hunt →</strong></a></aside>
 <section id="demo" class="lab" aria-label="Blink Log">
 <div class="labtop row"><div><div class="mono">Choose a sample or use your own</div><h2>Read the lights</h2></div>
 <div class="group" id="modes"><button data-mode="modem" aria-pressed="true">Modem</button><button data-mode="coast" aria-pressed="false">Peggy’s Cove</button><button id="pick" aria-pressed="false">Open video…</button></div><input hidden type="file" id="file" accept="video/*"></div>
