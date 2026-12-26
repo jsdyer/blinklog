@@ -1,40 +1,45 @@
-<!doctype html>
-<html lang="en-CA" data-theme="forest">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
-  {{VISIT_COUNTER}}
-</head>
-<body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
-      </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
-</body>
-</html>
+<!doctype html><html lang="en-CA" data-theme="harbour"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{{DESCRIPTION}}"><title>Measure LED blinking and light patterns in video · CoolCode</title>
+<link rel="stylesheet" href="./style.css"><link rel="icon" href="./light.svg"><script type="module" src="./app.mjs"></script>{{VISIT_COUNTER}}</head>
+<body data-tool-id="{{TOOL_ID}}"><div class="wrap"><header class="row"><a class="logo" href="https://coolcode.ca/"><em>&gt;_</em> CoolCode.ca</a><nav><a href="#guide">How to film</a><a href="{{SOURCE_URL}}">Source ↗</a></nav></header>
+<main><div class="intro"><div><div class="mono k">Video &nbsp;/&nbsp; Light meter</div><h1>{{TITLE}}</h1></div>
+<div><p>{{DESCRIPTION}}</p>{{COMMITMENTS}}</div></div>
+<noscript>Enable JavaScript to measure a local video. Select a bright spot in a steady shot and compare the timing with the official list below.</noscript>
+<section id="demo" class="lab" aria-label="Blink Log">
+<div class="labtop row"><div><div class="mono">Choose a sample or use your own</div><h2>Read the lights</h2></div>
+<div class="group" id="modes"><button data-mode="modem" aria-pressed="true">Modem</button><button data-mode="coast" aria-pressed="false">Peggy’s Cove</button><button id="pick" aria-pressed="false">Open video…</button></div><input hidden type="file" id="file" accept="video/*"></div>
+<div class="instrument"><div class="display"><div class="window">
+<svg id="modem" viewBox="0 0 500 231" aria-label="Diagram of a modem with Power, Fibre and Internet indicator lights" role="img">
+<defs><linearGradient id="wall" x2="0" y2="1"><stop stop-color="#14414c"/><stop offset="1" stop-color="#355d60"/></linearGradient><linearGradient id="case" x2=".25" y2="1"><stop stop-color="#f7f4e4"/><stop offset="1" stop-color="#bec8bb"/></linearGradient><pattern id="vents" width="7" height="7" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="4" height="4" rx="2" fill="#798884"/></pattern><filter id="glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="6"/></filter></defs>
+<rect width="500" height="231" fill="url(#wall)"/><path d="M0 180H500V231H0" fill="#15393c"/><ellipse cx="244" cy="192" rx="205" ry="13" fill="#0c282c"/>
+<path d="M134 88Q94 25 50 79T-15 94M356 117Q415 30 465 94T520 125" stroke="#102d32" stroke-width="7" fill="none"/>
+<path d="M63 105L89 65Q93 59 104 59H395Q405 59 410 65L437 105Z" fill="#f5f2e5"/><rect x="75" y="172" width="45" height="20" rx="4" fill="#041a20"/><rect x="380" y="172" width="45" height="20" rx="4" fill="#041a20"/>
+<rect x="60" y="97" width="380" height="89" rx="13" fill="url(#case)"/><path d="M103 68H396L411 87H89Z" fill="url(#vents)"/>
+<rect x="79" y="111" width="342" height="60" rx="8" fill="#0d252c"/>
+<g font-family="monospace" font-size="12" font-weight="bold" fill="#d4dfd5" text-anchor="middle" letter-spacing="1"><text x="144" y="157">POWER</text><text x="250" y="157">FIBRE</text><text x="356" y="157">INTERNET</text></g>
+<g id="leds"></g><text x="16" y="23" fill="#b7dad4" font-family="monospace" font-size="11" letter-spacing="1.7">SIMULATED OUTAGE</text>
+</svg>
+<svg id="coast" hidden viewBox="0 0 500 231" aria-label="Diagram comparing the two lights at Peggy’s Cove" role="img">
+<defs><linearGradient id="ocean" x2="0" y2="1"><stop stop-color="#0a213e"/><stop offset=".69" stop-color="#744e61"/><stop offset=".76" stop-color="#f09a72"/><stop offset=".77" stop-color="#236775"/><stop offset="1" stop-color="#12333e"/></linearGradient></defs>
+<rect width="500" height="231" fill="url(#ocean)"/><circle cx="386" cy="50" r="16" fill="#ffedcc"/><g fill="#fff" opacity=".7"><circle cx="43" cy="91" r="1"/><circle cx="218" cy="44" r="1.4"/><circle cx="449" cy="87" r="1"/><circle cx="290" cy="64" r="1"/><circle cx="237" cy="104" r="1"/><circle cx="316" cy="30" r="1.2"/></g>
+<path d="M0 167L54 144L102 162L205 170L245 181H0Z M268 179L338 166L390 149L460 166L500 161V183Z" fill="#23404d"/>
+<path d="M95 176L110 82H140L157 176Z" fill="#ece1ce"/><path d="M128 82H140L157 176H135Z" fill="#acabb0"/><path d="M96 80h58v7H96zM109 56h32v24h-32z" fill="#0d202d"/><path d="M102 56L125 39L148 56Z" fill="#dd624c"/><path d="M119 122h8v13h-8zM118 154h13v26h-13z" fill="#0e2331"/><path d="M0 180L64 170L109 175L153 169L231 192H0Z M295 166H500V174H295Z M324 169V196H330V169M380 169V196H386V169M354 166V123H362V166Z" fill="#101e2d"/><path d="M346 123h24v6h-24z" fill="#151d2e"/>
+<path d="M13 202h86m56-3h39m34-9h67m86 16h66m-151-5h36m-202 11h128m-165 9h59m161 3h123" stroke="#a0c3bf" stroke-width="2" opacity=".4"/><g id="beacons"></g>
+<g fill="#f9efe0" font-family="monospace" font-size="12"><text x="15" y="23" letter-spacing="1.3">TIMING MODEL · NOVA SCOTIA</text><text x="155" y="73">Point</text><text x="387" y="116">Wharf</text></g></svg>
+<div id="movie" hidden><video id="video" tabindex="0" preload="auto" muted playsinline aria-label="Select up to three lights in your video"></video><div id="pins"></div><span id="aim" hidden>+</span></div></div>
+<div class="scrub"><button id="play">Play</button><input id="scrub" type="range" min="0" max="14.9" step=".1" value="0" aria-label="Time in seconds"><span id="time" class="time"></span></div>
+<div class="fileopts" hidden id="opts"><p>Use the arrow keys on the video and press Enter, or tap a light.</p><p style="margin:8px 0"><label>Measure from the start for <select id="length"><option>10</option><option selected>30</option><option>60</option><option>120</option></select> seconds</label></p><div class="group"><button id="undo">Undo point</button><button id="scan" class="primary">Measure</button><button id="reset">Clear video</button></div></div>
+<p id="status" role="status"></p></div>
+<div class="details"><div id="eyebrow" class="mono"></div><div class="answer" id="answer"></div><p id="desc"></p>
+<div id="plot"><canvas id="chart" aria-label="Time chart for selected lights"></canvas></div>
+<div class="row"><span id="reading"></span><button id="csv" class="linkbtn">Save CSV ↓</button></div></div></div>
+<details id="changes"><summary>All light changes in seconds</summary><ol id="events"></ol></details><div class="row foot"><p id="footnote"></p><details><summary>How it works</summary><p>Both examples use generated brightness values. The coastal timings come from the <a href="https://notmar.gc.ca/publications/list-lights/atl/atl327-en.php" target="_blank" rel="noopener">Canadian Coast Guard list</a> and CoolCode’s <a href="https://coolcode.ca/lightkeeper/records/atl-487/" target="_blank" rel="noopener">Point</a> and <a href="https://coolcode.ca/lightkeeper/records/atl-486/" target="_blank" rel="noopener">Wharf</a> records. Starting the two cycles together is for comparison only. Never use this for navigation.</p><p>For a local video the tool samples a small patch around each point at tenths of a second, taking the mean of the brightest quarter of pixels by strongest RGB channel. Each trace uses its own midpoint between bright and dim values. A range below 18 on the 0–255 scale counts as little change. The CSV includes raw readings. Times are approximate. Video seeking can repeat frames or miss brief events. A partly recorded flash may look shorter.</p><p>When you measure a video, the tool also compares the bright time and period of each complete cycle against the two Peggy’s Cove examples. It flags a resemblance only if at least two complete cycles agree within 0.2 seconds. It does not compare colour or position.</p><p>Nothing is uploaded. The optional Canadian list loads from CoolCode. No frames or measurements travel with that request. The source links open external sites if you choose to follow them.</p></details></div></section>
+
+<section class="results" id="compare"><div class="row"><h3>Could it be a Canadian coastal light?</h3><button id="load">Compare with Lightkeeper</button></div>
+<p>Try the Peggy’s Cove example. Load Canadian Coast Guard timings from CoolCode and see how many lights blink the same way. Only the catalogue is downloaded. Use this for curiosity, never for navigation.</p>
+<p id="matchStatus" role="status"></p>
+<div id="filters" hidden><div class="row settings"><label>Signal <select id="track"></select></label><label>Colour <select id="colour"><option value="">Any</option></select></label><label>Place <input type="search" id="where" placeholder="Try Peggy" maxlength="80"></label></div>
+<p id="edition"></p><ul id="matches" tabindex="0"></ul><button id="more" hidden>More lights</button><p id="credit"></p></div></section>
+<p style="margin-top:20px"><a href="https://github.com/jsdyer/blinklog/tree/main/recorder">Record overnight with a computer and a webcam ↗</a> · The optional Python tool writes times and brightness to a CSV, without saving pictures.</p><section class="tips" id="guide"><div><span class="mono k">01 &nbsp; / &nbsp; Record</span><h3>Brace the camera</h3><p>Film the lights for at least three full cycles without moving. Hold exposure steady and keep reflective windows out of frame. A phone’s normal video mode is a good start.</p></div>
+<div><span class="mono k">02 &nbsp; / &nbsp; Measure</span><h3>Tap up to three spots</h3><p>Open the clip, scrub to a bright moment and pick the centre of each light. Press Measure. The graph shows brightness over time, with a dotted threshold for each changing signal. Times are in seconds.</p></div>
+<div><span class="mono k">03 &nbsp; / &nbsp; Compare</span><h3>Look for the first change</h3><p>Save a CSV or compare the gaps between flashes. Samples are 0.1 seconds apart, so a fast pulse may be missed. Try <a href="https://coolcode.ca/lightkeeper/tap/">tapping a rhythm by hand</a> or explore the <a href="https://coolcode.ca/ferrywindow/">Halifax crossing</a>.</p></div></section>
+<!-- common-use-links --></main><footer class="row"><span>By Jeffrey Dyer · <a href="https://coolcode.ca/lightkeeper/">Lightkeeper</a></span>{{ISSUE_LINK}}</footer></div></body></html>

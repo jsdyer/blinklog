@@ -1,21 +1,27 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import { cleanLines } from '../web/model.mjs';
-test('trims, removes blanks and preserves first-seen order', () => {
-  assert.deepEqual(cleanLines('  Halifax\nLangley\nHalifax\n\nVancouver  '), {
-    text: 'Halifax\nLangley\nVancouver', count: 3, removed: 1,
-  });
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { trace, matches, intervals } from "../web/model.mjs";
+test("steady light has no edges", () =>
+  assert.equal(trace([[121], [126], [122]], 0).flat, true));
+test("a partial first cycle does not count", () => {
+  const signal = trace(
+    Array.from({ length: 190 }, (_, i) => [i % 50 < 15 ? 241 : 4]),
+    0,
+  );
+  assert.deepEqual(signal.up, [5, 10, 15]);
+  assert.equal(signal.median, 5);
+  assert(matches(intervals(signal), [1.5, 3.5]));
+  assert(!matches(intervals(signal), [1, 2]));
 });
-test('supports Windows and old Mac line endings', () => {
-  assert.equal(cleanLines('a\r\nb\ra').text, 'a\nb');
+test("a new two-flash group may start on either bright interval", () => {
+  const given = [
+    [1, 5],
+    [2, 3],
+    [1, 5],
+    [2, 3],
+  ];
+  assert(matches(given, [2, 3, 1, 5]));
+  assert(!matches(given.slice(1), [2, 3, 1, 5]));
+  assert(!matches(given, undefined));
+  assert(!matches(given, [1, 2, 3]));
 });
-test('empty text and whitespace produce an empty result', () => {
-  assert.deepEqual(cleanLines(' \n\t'), { text: '', count: 0, removed: 0 });
-});
-test('preserves case and Unicode', () => {
-  assert.equal(cleanLines('Québec\nquébec\n東京\nQuébec').text, 'Québec\nquébec\n東京');
-});
-test('treats markup as ordinary text', () => {
-  assert.equal(cleanLines('<script>alert(1)</script>\n<script>alert(1)</script>').text, '<script>alert(1)</script>');
-});
-test('rejects non-text input', () => { assert.throws(() => cleanLines(null), TypeError); });

@@ -1,16 +1,28 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "blinklog",
+  "title": "Blink Log",
+  "description": "Measure flashing lights in a video, compare up to three signals and save a timeline.",
+  "category": "field-kit",
+  "tags": [
+    "modem",
+    "LED",
+    "lighthouse",
+    "timing",
+    "video",
+    "blink",
+    "signal",
+    "flash",
+    "lightkeeper",
+    "diagnostic",
+    "CSV"
+  ],
+  "icon": "activity",
+  "url": "/blinklog/",
+  "source": "https://github.com/jsdyer/blinklog",
   "hosting": "project",
   "access": "browser",
   "data_info": {
     "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "detail": "Sample video brightness on your device. Compare the timing with Canadian Coast Guard records from Lightkeeper."
   }
 }
